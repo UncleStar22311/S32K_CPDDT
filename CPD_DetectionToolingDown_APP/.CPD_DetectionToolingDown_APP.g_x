@@ -1,0 +1,95 @@
+<CodeGenerationInfo>
+  <ToolchainSettings>
+    <option>
+      <name>PE_G_4PEx_ToolChain_C_Compiler_Includes</name>
+      <values lines_count="7">
+        <Line>"${ProjDirPath}/SDK/platform/drivers/src/clock/S32K1xx"</Line>
+        <Line>"${ProjDirPath}/SDK/rtos/osif/"</Line>
+        <Line>"${ProjDirPath}/SDK/platform/devices"</Line>
+        <Line>"${ProjDirPath}/SDK/platform/devices/common"</Line>
+        <Line>"${ProjDirPath}/SDK/platform/devices/S32K148/include"</Line>
+        <Line>"${ProjDirPath}/SDK/platform/devices/S32K148/startup"</Line>
+        <Line>"${ProjDirPath}/SDK/platform/drivers/inc"</Line>
+      </values>
+    </option>
+    <option>
+      <name>PE_G_4PEx_ilg_gnuarmeclipse_managedbuild_cross_option_c_compiler_defs</name>
+      <values lines_count="1">
+        <Line>"CPU_S32K148_176"</Line>
+      </values>
+    </option>
+  </ToolchainSettings>
+  <GeneratedFilesList>
+    <GeneratedByPE>
+      <File Name="SDK/platform/drivers/inc/pins_driver.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995055" FileType="1048576" CompNumb="2" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/sim_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995206" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/drivers/src/lpuart/lpuart_irq.h" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="SDK/platform/drivers/src/edma/edma_driver.c" FileDate="2020-09-26, 11:56:10" FileAge="1601092570302" FileType="1048576" CompNumb="6" />
+      <File Name="Generated_Code/clockMan1.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022580" FileType="45637" CompNumb="3" />
+      <File Name="SDK/platform/devices/startup.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995261" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/src/lptmr/lptmr_driver.c" FileDate="2020-09-27, 09:58:04" FileAge="1601171884255" FileType="1048576" CompNumb="9" />
+      <File Name="Generated_Code/lpTmr1.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022562" FileType="45637" CompNumb="9" />
+      <File Name="SDK/platform/drivers/src/lpuart/lpuart_irq.c" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="SDK/platform/devices/devassert.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995232" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/pmc_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995198" FileType="1048576" CompNumb="3" />
+      <File Name="Generated_Code/clockMan1.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022576" FileType="45637" CompNumb="3" />
+      <File Name="SDK/platform/devices/startup.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995264" FileType="1048576" CompNumb="1" />
+      <File Name="Generated_Code/lpTmr1.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022557" FileType="45637" CompNumb="9" />
+      <File Name="SDK/platform/devices/device_registers.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995248" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/devices/common/s32_core_cm4.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995258" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/inc/wdog_driver.h" FileDate="2020-10-24, 15:08:40" FileAge="1603523320906" FileType="1048576" CompNumb="11" />
+      <File Name="SDK/platform/devices/status.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995245" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/src/wdog/wdog_driver.c" FileDate="2020-10-24, 15:08:40" FileAge="1603523320887" FileType="1048576" CompNumb="11" />
+      <File Name="SDK/platform/drivers/src/wdog/wdog_hw_access.h" FileDate="2020-10-24, 15:08:40" FileAge="1603523320890" FileType="1048576" CompNumb="11" />
+      <File Name="SDK/platform/drivers/src/lpuart/lpuart_hw_access.h" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="Sources/main.c" FileDate="2020-09-27, 09:58:04" FileAge="1601171884387" FileType="128" />
+      <File Name="SDK/platform/drivers/src/wdog/wdog_hw_access.c" FileDate="2020-10-24, 15:08:40" FileAge="1603523320889" FileType="1048576" CompNumb="11" />
+      <File Name="Documentation/CPD_DetectionToolingDown_APP.txt" FileDate="2020-10-27, 15:03:03" FileAge="1603782183465" FileType="3072" />
+      <File Name="SDK/platform/drivers/src/lptmr/lptmr_hw_access.h" FileDate="2020-09-27, 09:58:04" FileAge="1601171884278" FileType="1048576" CompNumb="9" />
+      <File Name="SDK/platform/drivers/src/flash/flash_driver.c" FileDate="2020-10-24, 15:08:40" FileAge="1603523320863" FileType="1048576" CompNumb="12" />
+      <File Name="Generated_Code/watchdog.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022553" FileType="45637" CompNumb="11" />
+      <File Name="SDK/platform/drivers/src/lpuart/lpuart_hw_access.c" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="SDK/platform/drivers/src/pins/pins_driver.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995012" FileType="1048576" CompNumb="2" />
+      <File Name="SDK/platform/drivers/src/lptmr/lptmr_hw_access.c" FileDate="2020-09-27, 09:58:04" FileAge="1601171884263" FileType="1048576" CompNumb="9" />
+      <File Name="SDK/platform/drivers/inc/lptmr_driver.h" FileDate="2020-09-27, 09:58:04" FileAge="1601171884293" FileType="1048576" CompNumb="9" />
+      <File Name="Generated_Code/watchdog.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022548" FileType="45637" CompNumb="11" />
+      <File Name="SDK/platform/drivers/inc/clock_manager.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995219" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/scg_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995203" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/drivers/inc/edma_driver.h" FileDate="2020-09-26, 11:56:10" FileAge="1601092570325" FileType="1048576" CompNumb="6" />
+      <File Name="SDK/platform/drivers/inc/interrupt_manager.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995156" FileType="1048576" CompNumb="4" />
+      <File Name="SDK/platform/devices/S32K148/startup/system_S32K148.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995274" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/src/edma/edma_irq.h" FileDate="2020-09-26, 11:56:10" FileAge="1601092570318" FileType="1048576" CompNumb="6" />
+      <File Name="SDK/platform/devices/S32K148/startup/system_S32K148.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995277" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/drivers/inc/flash_driver.h" FileDate="2020-10-24, 15:08:40" FileAge="1603523320877" FileType="1048576" CompNumb="12" />
+      <File Name="SDK/platform/drivers/src/edma/edma_irq.c" FileDate="2020-09-26, 11:56:10" FileAge="1601092570310" FileType="1048576" CompNumb="6" />
+      <File Name="Documentation/CPD_DetectionToolingDown_APP_Settings.xml" FileDate="2020-10-27, 15:03:03" FileAge="1603782183450" FileType="3072" />
+      <File Name="SDK/platform/drivers/src/pins/pins_gpio_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995029" FileType="1048576" CompNumb="2" />
+      <File Name="Generated_Code/dmaController1.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022571" FileType="45637" CompNumb="6" />
+      <File Name="Generated_Code/Cpu.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022536" FileType="45637" CompNumb="1" />
+      <File Name="SDK/platform/drivers/src/edma/edma_hw_access.h" FileDate="2020-09-26, 11:56:10" FileAge="1601092570315" FileType="1048576" CompNumb="6" />
+      <File Name="SDK/platform/drivers/src/pins/pins_port_hw_access.h" FileDate="2020-09-27, 11:39:19" FileAge="1601177959915" FileType="1048576" CompNumb="2" />
+      <File Name="Generated_Code/Flash.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022545" FileType="45637" CompNumb="12" />
+      <File Name="Generated_Code/dmaController1.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022566" FileType="45637" CompNumb="6" />
+      <File Name="Generated_Code/Cpu.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022532" FileType="45637" CompNumb="1" />
+      <File Name="SDK/platform/drivers/inc/lpuart_driver.h" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="SDK/platform/drivers/src/edma/edma_hw_access.c" FileDate="2020-09-26, 11:56:10" FileAge="1601092570306" FileType="1048576" CompNumb="6" />
+      <File Name="SDK/platform/drivers/src/pins/pins_port_hw_access.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995061" FileType="1048576" CompNumb="2" />
+      <File Name="Generated_Code/Flash.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022541" FileType="45637" CompNumb="12" />
+      <File Name="Generated_Code/pin_mux.h" FileDate="2021-03-05, 09:17:02" FileAge="1614907022590" FileType="45637" CompNumb="2" />
+      <File Name="SDK/platform/drivers/src/lpuart/lpuart_driver.c" FileDate="1970-01-01, 07:59:59" FileAge="-1" FileType="1048576" />
+      <File Name="SDK/platform/drivers/inc/clock.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995213" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/pcc_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995195" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/devices/S32K148/include/S32K148_features.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995330" FileType="1048576" CompNumb="1" />
+      <File Name="Generated_Code/pin_mux.c" FileDate="2021-03-05, 09:17:02" FileAge="1614907022585" FileType="45637" CompNumb="2" />
+      <File Name="SDK/platform/devices/S32K148/include/S32K148.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995350" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/platform/devices/callbacks.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995253" FileType="1048576" CompNumb="1" />
+      <File Name="SDK/rtos/osif/osif_baremetal.c" FileDate="2020-09-26, 11:56:10" FileAge="1601092570347" FileType="1048576" CompNumb="8" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/smc_hw_access.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995210" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.h" FileDate="2020-09-26, 11:46:35" FileAge="1601091995191" FileType="1048576" CompNumb="3" />
+      <File Name="SDK/rtos/osif/osif.h" FileDate="2020-09-26, 11:56:10" FileAge="1601092570345" FileType="1048576" CompNumb="8" />
+      <File Name="SDK/platform/drivers/src/interrupt/interrupt_manager.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995146" FileType="1048576" CompNumb="4" />
+      <File Name="SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.c" FileDate="2020-09-26, 11:46:35" FileAge="1601091995186" FileType="1048576" CompNumb="3" />
+    </GeneratedByPE>
+  </GeneratedFilesList>
+  <CodeGenReference>86</CodeGenReference>
+</CodeGenerationInfo>

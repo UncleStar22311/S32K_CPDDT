@@ -1,0 +1,253 @@
+/*  BEGIN_FILE_HDR
+******************************************Copyright(C)*****************************************
+*
+*                                       YKXH  Technology
+*
+***********************************File Info***************************************************
+*   File Name       @: Dcm_Cfg.c
+************************************************************************************************
+*   Project/Product @: DCM
+*   Title           @: 
+*   Author          @: zhongliang.Yang 
+************************************************************************************************
+*   Description     @: 
+*
+************************************************************************************************
+*   Limitations     @: None
+*
+************************************************************************************************
+*
+************************************************************************************************
+*   Revision History:
+* 
+*   Version     Date          Initials           CR#         Descriptions
+*   --------    -----------   ----------------   --------    -----------------------
+*   1.0         2018/05/29    zhongliang.yang    N/A         Original 
+*   1.1         xxxx/xx/xx    xxxxx              N/A         xxxxxxxx 
+*
+************************************************************************************************
+* END_FILE_HDR*/
+
+/**************************************************************************************************
+* Include files
+**************************************************************************************************/
+#include "App_Dcm.h"
+#include "Dcm.h"
+
+CONST(uint8, DCM_VARIABLE)  gSidMap_1[72]=
+{
+    0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+    0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+
+    0x00,0x01,0xFF,0xFF,0x02,0xFF,0xFF,0xFF,
+    0xFF,0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+    0xFF,0xFF,0x04,0xFF,0xFF,0xFF,0xFF,0x05,
+    0x06,0xFF,0xFF,0xFF,0xFF,0xFF,0x07,0x08,
+    0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+    0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0x09,0xFF,
+    0xFF,0xFF,0xFF,0xFF,0xFF,0x0a,0xFF,0xFF
+};
+static CONST(DcmDsdServiceTable, DCM_VARIABLE)   gServiceTable_1[DCM_NUM_OF_SERVICE]=
+{
+    #if(DCM_SERVICE_10_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_DiagnosticSessionControl,        UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION)}, 
+      DCM_SUBSERVICESTART,                      (NUM_OF_10_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x10 */
+    #endif
+    
+    #if(DCM_SERVICE_11_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_EcuReset,                        UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION)},
+      NUM_OF_10_SUB_FUNCTION,  (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x11 */
+    #endif
+    
+    #if(DCM_SERVICE_14_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_ClearDiagnosticInformation,      UDS_SERVICE_WITHOUT_SUB_FUNCTION,(DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION) },
+      (DCM_NUM_OF_SUB_SERVICE-1u),(DCM_NUM_OF_SUB_SERVICE-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x14 */
+    #endif
+    
+    #if(DCM_SERVICE_19_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_ReadDTCInformation,              UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION) }, 
+    (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION),(NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x19 */
+    #endif
+   
+    #if(DCM_SERVICE_22_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_ReadDataByIdentifier,            UDS_SERVICE_WITHOUT_SUB_FUNCTION,(DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION)},
+      (DCM_NUM_OF_SUB_SERVICE-1u),(DCM_NUM_OF_SUB_SERVICE-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x22 */
+    #endif
+    
+    #if(DCM_SERVICE_27_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_SecurityAccess,                  UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),DCM_SESSION_EXTENDEDDIAGNOSTICSESSION },
+      (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION),(NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION-1u),
+      PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x27 */
+    #endif
+    
+    #if(DCM_SERVICE_28_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_CommunicationControl,            UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),DCM_SESSION_EXTENDEDDIAGNOSTICSESSION },
+      (NUM_OF_10_SUB_FUNCTION+ NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION),(NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION+NUM_OF_28_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x28 */
+    #endif
+    
+    #if(DCM_SERVICE_2E_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_WriteDataByIdentifier,           UDS_SERVICE_WITHOUT_SUB_FUNCTION,DCM_SEC_LEV_L1,(DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION)},
+      (DCM_NUM_OF_SUB_SERVICE-1u),(DCM_NUM_OF_SUB_SERVICE-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x2E */
+    #endif
+    
+    #if(DCM_SERVICE_2F_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_InputOutputControlByIdentifier,  UDS_SERVICE_WITHOUT_SUB_FUNCTION,DCM_SEC_LEV_L1,DCM_SESSION_EXTENDEDDIAGNOSTICSESSION},
+      (DCM_NUM_OF_SUB_SERVICE-1),(DCM_NUM_OF_SUB_SERVICE-1u),PHYSICAL_REQ_SUPPORTED},               /* 0x2F */
+    #endif
+    
+    #if(DCM_SERVICE_3E_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_TesterPresent,                   UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),(DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION)},
+    (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION+NUM_OF_28_SUB_FUNCTION+NUM_OF_2C_SUB_FUNCTION+NUM_OF_31_SUB_FUNCTION),
+    (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION+NUM_OF_28_SUB_FUNCTION+NUM_OF_2C_SUB_FUNCTION+NUM_OF_31_SUB_FUNCTION+NUM_OF_3E_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x3E */
+    #endif
+    
+    #if(DCM_SERVICE_85_ENABLED==STD_ON)
+    { DCM_DSDSIDTABID,{DspInternal_Uds_ControlDTCSetting,               UDS_SERVICE_WITH_SUB_FUNCTION,   (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),DCM_SESSION_EXTENDEDDIAGNOSTICSESSION},
+    (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION+NUM_OF_28_SUB_FUNCTION+NUM_OF_2C_SUB_FUNCTION+NUM_OF_31_SUB_FUNCTION+NUM_OF_3E_SUB_FUNCTION),
+    (NUM_OF_10_SUB_FUNCTION+NUM_OF_11_SUB_FUNCTION+NUM_OF_19_SUB_FUNCTION+NUM_OF_27_SUB_FUNCTION+NUM_OF_28_SUB_FUNCTION+NUM_OF_2C_SUB_FUNCTION+NUM_OF_31_SUB_FUNCTION+NUM_OF_3E_SUB_FUNCTION+NUM_OF_85_SUB_FUNCTION-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED},/* 0x85 */
+    #endif
+    
+    
+    { 1,{DCM_NULL,                                        UDS_SERVICE_WITHOUT_SUB_FUNCTION,DCM_SEC_LEV_LOCK,DEFAULT_AND_EXTENDED_SEESION_HANDLE},(DCM_NUM_OF_SUB_SERVICE-1u),(DCM_NUM_OF_SUB_SERVICE-1u),PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED} /* 0xFF */
+}; 
+
+P2CONST(CurrentSidMapType, DCM_VARIABLE, DCM_VARIABLE)  gCurrentSidMap=gSidMap_1;
+P2CONST(DcmDsdServiceTable, DCM_VARIABLE, DCM_VARIABLE)  gCurrentDcmDsdServiceTable=gServiceTable_1;
+CONST(Dcm_CurentDcmDsdServiceTableSizeType, DCM_VARIABLE)  gCurentDcmDsdServiceTableSize=DCM_NUM_OF_SERVICE;
+CONST(DcmDsdSubService, DCM_VARIABLE)  gDcmDsdSubService[DCM_NUM_OF_SUB_SERVICE]=
+{                                                           
+  #if(DCM_SERVICE_10_ENABLED==STD_ON)
+  #if(DCM_SERVICE_10_DefaultSession==STD_ON)
+  {App_DefaultSession,                                    App_DefaultSessionPost,               DCM_DEFAULTSESSION_SESSION,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_10_ProgrammingSession==STD_ON)
+  {App_ProgrammingSession,                                    App_ProgrammingSessionPost,               DCM_PROGRAMMINGSESSION_SESSION,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_10_ExtendedDiagnosticSession==STD_ON)
+  {App_ExtendedDiagnosticSession,                                    App_ExtendedDiagnosticSessionPost,               DCM_EXTENDEDDIAGNOSTICSESSION_SESSION,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_11_ENABLED==STD_ON)
+  #if(DCM_SERVICE_11_HardReset==STD_ON)
+  {App_HardReset,                                    App_HardResetPost,               0x01,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_11_SoftReset==STD_ON)
+  {App_SoftReset,                                    App_SoftResetPost,               0x03,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_19_ENABLED==STD_ON)
+  #if(reportNumberOfDTCByStatusMask==STD_ON)
+  {App_ReportNumberOfDTCByStatusMask,                                    DCM_NULL,               DCM_REPORTNUMBEROFDTCBYSTATUSMASK,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(reportDTCByStatusMask==STD_ON)
+  {App_ReportDTCByStatusMask,                                    DCM_NULL,               DCM_REPORTDTCBYSTATUSMASK,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(reportDTCSnapshotRecordByDTCNumber==STD_ON)
+  {App_ReportDTCSnapshotRecordByDTCNumber,                                    DCM_NULL,               DCM_REPORTDTCSNAPSHOTRECORDBYDTCNUMBER,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(reportDTCExtendedDataRecordByDTCNumber==STD_ON)
+  {App_ReportDTCExtendedDataRecordByDTCNumber,                                    DCM_NULL,               DCM_REPORTDTCEXTENDEDDATARECORDBYDTCNUMBER,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(reportSupportedDTC==STD_ON)
+  {App_ReportSupportedDTC,                                    DCM_NULL,               DCM_REPORTSUPPORTEDDTC,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_27_ENABLED==STD_ON)
+  #if(DCM_SERVICE_27_Request_Seed_L1==STD_ON)
+  {App_Request_Seed_L1,                                    DCM_NULL,               REQUEST_SEED_L1,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_27_Send_Key_L1==STD_ON)
+  {App_Send_Key_L1,                                    DCM_NULL,               SEND_KEY_L1,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_27_Request_Seed_L2==STD_ON)
+  {App_Request_Seed_L2,                                    DCM_NULL,               REQUEST_SEED_L2,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_27_Send_Key_L2==STD_ON)
+  {App_Send_Key_L2,                                    DCM_NULL,               SEND_KEY_L2,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_28_ENABLED==STD_ON)
+  #if(DCM_SERVICE_28_EnableRxAndTx==STD_ON)
+  {App_EnableRxAndTx,                                    DCM_NULL,               ENABLE_RX_AND_TX,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_28_EnableRxAndDisableTx==STD_ON)
+  {App_EnableRxAndDisableTx,                                    DCM_NULL,               ENBALE_RX_AND_DISABLE_TX,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_28_DisableRxAndEnableTx==STD_ON)
+  {App_DisableRxAndEnableTx,                                    DCM_NULL,               DISABLE_RX_AND_ENBALE_TX,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_28_DisableRxAndTx==STD_ON)
+  {App_DisableRxAndTx,                                    DCM_NULL,               DISABLE_RX_AND_TX,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_2C_ENABLED==STD_ON)
+  #endif
+#if(DCM_SERVICE_31_ENABLED==STD_ON)
+  #if(DCM_SERVICE_31_startRoutine==STD_ON)
+  #endif
+  
+  #if(DCM_SERVICE_31_stopRoutine==STD_ON)
+  #endif
+  
+  #if(DCM_SERVICE_31_requestRoutineResults==STD_ON)
+  #endif
+  #endif
+  #if(DCM_SERVICE_3E_ENABLED==STD_ON)
+  {DCM_NULL,                                    DCM_NULL,               ZERO_SUB_FUNCTION,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  (DCM_SESSION_DEFAULTSESSION|DCM_SESSION_EXTENDEDDIAGNOSTICSESSION|DCM_SESSION_PROGRAMMINGSESSION), PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_85_ENABLED==STD_ON)
+  #if(DCM_SERVICE_85_DTCRecordOn==STD_ON)
+  {App_DTCRecordOn,                                    DCM_NULL,               DTC_RECORD_ON,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #if(DCM_SERVICE_85_DTCRecordOff==STD_ON)
+  {App_DTCRecordOff,                                    DCM_NULL,               DTC_RECORD_OFF,                         SUB_FUNCTION_SUPPORTED,    (DCM_SEC_LEV_LOCK|DCM_SEC_LEV_L1|DCM_SEC_LEV_L2),
+  DCM_SESSION_EXTENDEDDIAGNOSTICSESSION, PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}, 
+  #endif
+  
+  #endif
+  #if(DCM_SERVICE_86_ENABLED==STD_ON)
+  #endif
+  
+  {DCM_NULL,                                              DCM_NULL,                         0,                                     SUB_FUNCTION_SUPPORTED,DCM_SEC_LEV_LOCK,DEFAULT_AND_EXTENDED_SEESION_HANDLE,PHYSICAL_AND_FUNCTIONAL_REQ_SUPPORTED}  /* 54,0xFF */
+};
+
